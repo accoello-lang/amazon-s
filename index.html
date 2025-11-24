@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VisualFlow - Portafolio Hiperanimado</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/9b2c4c1f6b.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body>
+
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div id="intro-overlay" class="clickable">
+    <div class="intro-center">
+      <div class="vf-logo">Visual<span>Flow</span></div>
+      <div class="intro-subline">We craft moving experiences</div>
+      <div class="intro-story">
+        <p class="typewriter">En un mundo de código y diseño, VisualFlow forja experiencias que fluyen...</p>
+      </div>
+      <div class="intro-cta" id="enterBtn" role="button" tabindex="0">PRESIONA PARA ENTRAR</div>
+    </div>
+    <div class="intro-skip" id="skipIntro" role="button" tabindex="0">Saltar</div>
+    <div class="cinematic-top"></div>
+    <div class="cinematic-bottom"></div>
+  </div>
+
+  <div class="curtain left" id="curtainLeft"></div>
+  <div class="curtain right" id="curtainRight"></div>
+
+  <header id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <img class="logo" src="Imagenes/logo.png" alt="VisualFlow logo">
+      <h1 class="vf-title" id="vfTitle">Visual<span>Flow</span></h1>
+      <p class="subtitle">Conectamos código y experiencia — puntualidad, seguridad y excelencia.</p>
+      <div class="hero-ctas">
+        <a href="#proyectos" class="btn btn-primary ripple" id="openProjectsBtn">Nuestros Proyectos</a>
+        <a href="#contacto" class="btn btn-ghost hover-glow">Contactar</a>
+      </div>
+      <div class="scroll-down" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="neon-title">Sobre Nosotros</h2>
+          <p class="lead">Somos VisualFlow: responsables, puntuales y con foco en seguridad y calidad.</p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card" data-sr data-member="1">
+            <div class="member-photo-wrap">
+              <img src="Imagenes/Andre.jpeg" alt="Andre">
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Andre Ccoello Varas</h4>
+              <p class="member-role">Líder de proyecto & Product Owner</p>
+              <div class="university">Universidad Autónoma del Perú</div>
+            </div>
+
+            <div class="member-actions">
+              <button class="btn btn-ghost info-btn" type="button">Ver más información</button>
+            </div>
+
+            <div class="member-tooltip" style="display:none">
+                <div class="pixel-text-tooltip">
+                    <p><strong>EDAD:</strong> 22 años</p>
+                    <p><strong>CARRERA:</strong> Ing. de Sistemas</p>
+                    <p><strong>CICLO:</strong> 8vo</p>
+                    <p><strong>CURSOS CLAVE:</strong> Arquitectura Cloud, Liderazgo Ágil</p>
+                </div>
+            </div>
+          </article>
+
+          <article class="team-card" data-sr data-member="2">
+            <div class="member-photo-wrap">
+              <img src="Imagenes/gallardo.jpeg" alt="Sebastian">
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Sebastian Gallardo Romero</h4>
+              <p class="member-role">Frontend (GSAP / UI)</p>
+              <div class="university">Universidad Autónoma del Perú</div>
+            </div>
+
+            <div class="member-actions">
+              <button class="btn btn-ghost info-btn" type="button">Ver más información</button>
+            </div>
+
+            <div class="member-tooltip" style="display:none">
+                <div class="pixel-text-tooltip">
+                    <p><strong>EDAD:</strong> 21 años</p>
+                    <p><strong>CARRERA:</strong> Ing. de Software</p>
+                    <p><strong>CICLO:</strong> 7mo</p>
+                    <p><strong>CURSOS CLAVE:</strong> Animación Web (GSAP), Diseño UI/UX</p>
+                </div>
+            </div>
+          </article>
+
+          <article class="team-card" data-sr data-member="3">
+            <div class="member-photo-wrap">
+              <img src="Imagenes/Jhostin.jpeg" alt="Jhostin">
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Jhostin Carbajal Callucco</h4>
+              <p class="member-role">Backend / Integraciones</p>
+              <div class="university">Universidad Autónoma del Perú</div>
+            </div>
+
+            <div class="member-actions">
+              <button class="btn btn-ghost info-btn" type="button">Ver más información</button>
+            </div>
+
+            <div class="member-tooltip" style="display:none">
+                <div class="pixel-text-tooltip">
+                    <p><strong>EDAD:</strong> 23 años</p>
+                    <p><strong>CARRERA:</strong> Ing. de Sistemas</p>
+                    <p><strong>CICLO:</strong> 8vo</p>
+                    <p><strong>CURSOS CLAVE:</strong> Bases de Datos Avanzadas, Node.js</p>
+                </div>
+            </div>
+          </article>
+
+          <article class="team-card" data-sr data-member="4">
+            <div class="member-photo-wrap">
+              <img src="Imagenes/maycol.jpeg" alt="Marco">
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Marco Sacari Huaman</h4>
+              <p class="member-role">UX / Diseño & Motion</p>
+              <div class="university">Universidad Autónoma del Perú</div>
+            </div>
+
+            <div class="member-actions">
+              <button class="btn btn-ghost info-btn" type="button">Ver más información</button>
+            </div>
+
+            <div class="member-tooltip" style="display:none">
+                <div class="pixel-text-tooltip">
+                    <p><strong>EDAD:</strong> 20 años</p>
+                    <p><strong>CARRERA:</strong> Diseño Digital</p>
+                    <p><strong>CICLO:</strong> 6to</p>
+                    <p><strong>CURSOS CLAVE:</strong> Principios de UX/UI, Adobe XD</p>
+                </div>
+            </div>
+          </article>
+
+          <article class="team-card" data-sr data-member="5">
+            <div class="member-photo-wrap">
+              <img src="Imagenes/Leonardo.jpeg" alt="Leonardo">
+            </div>
+            <div class="member-info">
+              <h4 class="member-name">Leonardo Alvarado Sosa</h4>
+              <p class="member-role">QA / DevOps</p>
+              <div class="university">Universidad Autónoma del Perú</div>
+            </div>
+
+            <div class="member-actions">
+              <button class="btn btn-ghost info-btn" type="button">Ver más información</button>
+            </div>
+
+            <div class="member-tooltip" style="display:none">
+                <div class="pixel-text-tooltip">
+                    <p><strong>EDAD:</strong> 22 años</p>
+                    <p><strong>CARRERA:</strong> Ing. de Software</p>
+                    <p><strong>CICLO:</strong> 7mo</p>
+                    <p><strong>CURSOS CLAVE:</strong> Pruebas y Calidad, Infraestructura Cloud</p>
+                </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="section">
+      <div class="container">
+        <div class="section-head"><h2 class="neon-title">Habilidades</h2><p class="lead">Niveles animados al scrollear</p></div>
+        <div class="skills-grid">
+          <div class="skill" data-sr><div class="skill-meta"><i class="fab fa-html5"></i><span>HTML</span></div><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></div>
+          <div class="skill" data-sr><div class="skill-meta"><i class="fab fa-css3-alt"></i><span>CSS</span></div><div class="skill-bar"><div class="skill-fill" data-level="92"></div></div></div>
+          <div class="skill" data-sr><div class="skill-meta"><i class="fab fa-js-square"></i><span>JavaScript</span></div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+          <div class="skill" data-sr><div class="skill-meta"><i class="fab fa-react"></i><span>React</span></div><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PROYECTOS (vacía: será poblada por script.js a partir de proyectosData) -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-head"><h2 class="neon-title">Proyectos</h2><p class="lead">Algunos de nuestros trabajos destacados</p></div>
+        <div class="projects-grid">
+          <!-- proyectos inyectados por script.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head"><h2 class="neon-title">Servicios</h2><p class="lead">Consultoría, desarrollo y soporte</p></div>
+        <div class="services-grid">
+          <div class="service-card" data-sr><i class="fas fa-laptop-code service-icon"></i><h3>Desarrollo Web</h3><p>Landing, e-commerce y paneles</p></div>
+          <div class="service-card" data-sr><i class="fas fa-mobile-alt service-icon"></i><h3>Apps Móviles</h3><p>React Native, Flutter</p></div>
+          <div class="service-card" data-sr><i class="fas fa-cloud service-icon"></i><h3>Cloud & DevOps</h3><p>Infraestructura segura</p></div>
+          <div class="service-card" data-sr><i class="fas fa-comments service-icon"></i><h3>Consultoría</h3><p>Arquitectura y pruebas</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="section-head"><h2 class="neon-title">Contacto</h2><p class="lead">Listos para empezar tu proyecto</p></div>
+        <form id="contactForm" class="contact-form" data-sr>
+          <input type="text" name="name" placeholder="Tu nombre" required>
+          <input type="email" name="email" placeholder="Tu correo" required>
+          <textarea name="message" rows="5" placeholder="Cuéntanos sobre tu proyecto" required></textarea>
+          <button class="btn btn-primary ripple" type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="the-end" class="section">
+      <div class="container" style="text-align:center">
+        <div id="dragon-scene">
+          <img id="dragon" src="Imagenes/dragon_minecraft.png" alt="Ender Dragon de Minecraft">
+          <div id="dragon-effect"></div>
+        </div>
+        <div class="pixel-end">THE END</div>
+        <p class="lead">Gracias por ver VisualFlow — nivel completado ✅</p>
+        <button id="finalTrigger" class="btn btn-primary">Derrotar Dragón (efecto final)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra lateral derecha con proyectos rápidos -->
+  <aside id="projects-bar" aria-label="Proyectos recientes">
+    <div class="projects-bar-inner">
+      <h4>Proyectos</h4>
+      <ul class="projects-mini-list">
+        <!-- populated by script.js -->
+      </ul>
+      <button id="openProjectsMini" class="btn btn-primary">Ver todos</button>
+    </div>
+  </aside>
+
+  <!-- Modal para 'ver más información' -->
+  <div id="memberModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar">✕</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal para vista rápida de proyecto -->
+  <div id="projectPreview" aria-hidden="true"></div>
+
+  <footer id="footer">
+    <div class="container footer-inner">
+      <div class="copyright">© 2025 VisualFlow</div>
+      <div class="socials">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
